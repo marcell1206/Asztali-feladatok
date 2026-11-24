@@ -28,6 +28,9 @@ namespace Projektfeladat
             {
                 Console.WriteLine(item.Year.ToString() + " " + item.Country + " " + item.Population);
             }
+
+            DbManager.DbCreate();
+            DbManager.DbInsert(Economics_Data, Demographics_Data);
         }
     }
 }

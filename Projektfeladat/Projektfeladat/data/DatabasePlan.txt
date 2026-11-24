@@ -1,0 +1,19 @@
+Adatbázis terv
+
+Adatbázis neve : eco_data
+1. tábla - EconomicsData (ecoData) :
+	- id PRIMARY KEY AUTO_INCREMENT
+	- gdp_growth DECIMAL
+	- inflation DECIMAL
+
+2. tábla - DemographicsData (demoData) :
+	- id PRIMARY KEY AUTO_INCREMENT
+	- population INT
+
+3. tábla - Országok (countries) :
+	- id PRIMARY KEY AUTO_INCREMENT
+	- year INT
+	- country VARCHAR(50)
+	- gdp_id INT, FOREIGN KEY (gdp_id) REFERENCES ecoData(id)
+	- inflation_id INT, FOREIGN KEY (inflation_id) REFERENCES ecoData(id)
+	- population_id INT, FOREIGN KEY (population_id) REFERENCES demoData(id)
